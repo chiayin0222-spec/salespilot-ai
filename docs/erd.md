@@ -299,3 +299,16 @@ permissions
 |來源單號|reference_no|TEXT|出貨單、進貨單或調整單號|
 |備註|notes|TEXT|補充說明|
 |建立時間|created_at|DATETIME|建立日期|
+
+
+## holiday_calendar 節日行事曆
+
+|欄位名稱|英文欄位|資料型態|說明|
+|---|---|---|---|
+|節日ID|holiday_id|INTEGER|主鍵|
+|國家/地區|region|TEXT|台灣、日本、中國、美國|
+|節日名稱|holiday_name|TEXT|春節、端午、中秋、國慶等|
+|開始日期|start_date|DATE|假期開始|
+|結束日期|end_date|DATE|假期結束|
+|影響類型|impact_type|TEXT|進貨、出貨、物流、客戶拜訪|
+|備註|notes|TEXT|補充說明|
