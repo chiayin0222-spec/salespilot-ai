@@ -10,7 +10,7 @@
 |----|------|----|
 |01|users|系統使用者|
 |02|customers|客戶資料|
-|03|contacts|聯絡人|
+|03|contacts|聯絡人| 
 |04|products|商品資料|
 |05|shipments|出貨主檔|
 |06|shipment_items|出貨明細|
@@ -20,6 +20,9 @@
 |10|payments|收款管理|
 |11|industry_news|產業新聞|
 |12|route_plans|拜訪路線|
+|13|customer_product_analysis|客戶商品回購分析|
+|14|sales_records|業績紀錄|
+|15|inventory_transactions|庫存異動紀錄|
 
 ---
 
@@ -149,6 +152,11 @@ permissions
 |備註|notes|TEXT|補充說明|
 |建立時間|created_at|DATETIME|建立日期|
 |更新時間|updated_at|DATETIME|最後更新日期|
+|庫存量|stock_quantity|INTEGER|目前可用庫存量|
+|在途量|in_transit_quantity|INTEGER|已採購或已下單但尚未入庫數量|
+|下次進貨預估日|next_restock_date|DATE|預估下次進貨日期|
+|安全庫存量|safety_stock_quantity|INTEGER|低於此數量時提醒補貨|
+
 
 ---
 
@@ -206,3 +214,88 @@ permissions
 |累計金額|total_amount|INTEGER|此客戶此商品累計出貨金額|
 |AI建議|ai_suggestion|TEXT|建議追蹤、報價、拜訪或暫緩|
 |更新時間|updated_at|DATETIME|最後分析時間|
+
+---
+
+## invoices 請款管理
+
+|欄位名稱|英文欄位|資料型態|說明|
+|---|---|---|---|
+|請款ID|invoice_id|INTEGER|主鍵|
+|請款單號|invoice_no|TEXT|例如 INV202607030001|
+|出貨ID|shipment_id|INTEGER|外鍵 shipments|
+|客戶ID|customer_id|INTEGER|外鍵 customers|
+|請款日期|invoice_date|DATE|開立請款日期|
+|應收日期|due_date|DATE|付款期限|
+|請款金額|invoice_amount|INTEGER|本次請款金額|
+|已收金額|received_amount|INTEGER|已收款金額|
+|未收金額|balance_amount|INTEGER|剩餘未收款|
+|付款條件|payment_terms|TEXT|現金、月結30天等|
+|狀態|status|TEXT|未收款、部分收款、已收款、逾期|
+|備註|notes|TEXT|補充說明|
+|建立時間|created_at|DATETIME|建立日期|
+|更新時間|updated_at|DATETIME|最後更新日期|
+|逾期天數|overdue_days|INTEGER|超過應收日期的天數|
+|發票日期|invoice_issue_date|DATE|發票開立日期|
+|發票號碼|invoice_number|TEXT|發票字軌與號碼|
+|發票狀態|invoice_status|TEXT|未開、已開、作廢、折讓|
+
+---
+
+## payments 收款紀錄
+
+|欄位名稱|英文欄位|資料型態|說明|
+|---|---|---|---|
+|收款ID|payment_id|INTEGER|主鍵|
+|請款ID|invoice_id|INTEGER|外鍵 invoices|
+|客戶ID|customer_id|INTEGER|外鍵 customers|
+|收款日期|payment_date|DATE|實際收到款項日期|
+|收款金額|payment_amount|INTEGER|本次收款金額|
+|付款方式|payment_method|TEXT|匯款、支票、現金、信用卡等|
+|銀行帳號|bank_account|TEXT|收款帳戶（可選）|
+|交易編號|transaction_no|TEXT|銀行交易序號（可選）|
+|收款人|received_by|TEXT|確認收款的人員|
+|備註|notes|TEXT|補充說明|
+|建立時間|created_at|DATETIME|建立日期|
+|支票日期|check_date|DATE|支票到期或兌現日期|
+|支票號碼|check_number|TEXT|支票票號|
+|票據狀態|check_status|TEXT|未兌現、已兌現、退票|
+
+---
+
+## sales_records 業績紀錄
+
+|欄位名稱|英文欄位|資料型態|說明|
+|---|---|---|---|
+|業績ID|sales_record_id|INTEGER|主鍵|
+|業務ID|owner_user_id|INTEGER|負責業務|
+|客戶ID|customer_id|INTEGER|外鍵 customers|
+|商品ID|product_id|INTEGER|外鍵 products|
+|出貨ID|shipment_id|INTEGER|外鍵 shipments|
+|統計月份|sales_month|TEXT|例如 2026-07|
+|統計季度|sales_quarter|TEXT|例如 2026-Q3|
+|統計年度|sales_year|INTEGER|例如 2026|
+|銷售數量|sales_quantity|INTEGER|銷售商品數量|
+|銷售金額|sales_amount|INTEGER|銷售金額|
+|毛利金額|gross_profit|INTEGER|銷售金額 - 成本|
+|出貨狀態|shipment_status|TEXT|即時、逾期、預計出貨|
+|預計可出貨日|estimated_ship_date|DATE|預估可出貨日期|
+|實際出貨日|actual_ship_date|DATE|實際出貨日期|
+|備註|notes|TEXT|補充說明|
+|建立時間|created_at|DATETIME|建立日期|
+
+---
+
+## inventory_transactions 庫存異動紀錄
+
+|欄位名稱|英文欄位|資料型態|說明|
+|---|---|---|---|
+|異動ID|transaction_id|INTEGER|主鍵|
+|商品ID|product_id|INTEGER|外鍵 products|
+|異動日期|transaction_date|DATETIME|庫存異動時間|
+|異動類型|transaction_type|TEXT|進貨、出貨、退貨、調整|
+|異動數量|quantity_change|INTEGER|增加為正數，減少為負數|
+|異動後庫存|stock_after|INTEGER|異動後庫存量|
+|來源單號|reference_no|TEXT|出貨單、進貨單或調整單號|
+|備註|notes|TEXT|補充說明|
+|建立時間|created_at|DATETIME|建立日期|
