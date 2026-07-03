@@ -32,7 +32,7 @@ customer_predictions
 
 notifications
 
-dashboard_logs
+work_center_logs
 
 system_logs
 
