@@ -1,5 +1,13 @@
 # SalesPilot AI
 
+## 專案網址
+
+https://github.com/chiayin0222-spec/salespilot-ai
+
+## Demo 網址
+
+http://127.0.0.1:8000/app/
+
 SalesPilot AI 是一套以銷售日常營運為核心的管理系統，整合客戶、商機、拜訪、產品庫存、出貨、發票與收款資料，並提供儀表板、拜訪提醒、簡易路線規劃與 AI 建議展示。
 
 ## 目前功能
