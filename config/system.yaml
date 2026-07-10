@@ -1,0 +1,47 @@
+project:
+  name: SalesPilot AI
+  version: "2.0"
+  type: AI Business Management System
+  language: zh-TW
+  timezone: Asia/Taipei
+  database: SQLite
+  description: >
+    AI 智慧業務管理系統，結合 CRM、商品管理、出貨、請款、收款、
+    AI 分析、智慧拜訪路線規劃與通知中心。
+
+runtime:
+  backend: Python FastAPI
+  frontend: HTML/CSS/JavaScript
+  mobile:
+    - RWD
+    - PWA
+    - 即時通知
+    - 一鍵導航
+
+roles:
+  - code: sales
+    name: 業務人員
+  - code: manager
+    name: 業務主管
+  - code: admin
+    name: 管理者
+
+integrations:
+  google_maps:
+    enabled: true
+  weather_api:
+    enabled: true
+  line_notify:
+    enabled: true
+  email:
+    enabled: true
+
+future_features:
+  - AI Copilot
+  - Chat Assistant
+  - RAG Knowledge Base
+  - Voice Input
+  - OCR
+  - AI Email Reply
+  - AI Report Generator
+  - AI Forecast

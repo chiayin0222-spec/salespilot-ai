@@ -1,0 +1,37 @@
+workflow:
+  daily_sales_operation:
+    name: 每日業務流程
+    steps:
+      - key: check_today_tasks
+        name: 查看今日待辦
+      - key: ai_analysis
+        name: AI 分析
+      - key: visit_customer
+        name: 拜訪客戶
+      - key: update_activity
+        name: 更新拜訪紀錄
+      - key: close_deal
+        name: 成交
+      - key: shipment
+        name: 出貨
+      - key: payment
+        name: 收款
+      - key: continuous_ai_analysis
+        name: AI 持續分析
+
+  business_events:
+    customer_follow_up:
+      trigger: activity.next_visit_due
+      outputs:
+        - notification
+        - ai_recommendation
+    reorder:
+      trigger: customer_product_analysis.estimated_next_reorder_date
+      outputs:
+        - notification
+        - route_priority
+    invoice_due:
+      trigger: invoices.due_date
+      outputs:
+        - payment_risk
+        - collection_reminder

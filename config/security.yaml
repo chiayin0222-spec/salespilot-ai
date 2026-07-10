@@ -1,0 +1,53 @@
+security:
+  authentication:
+    - Login
+    - JWT
+    - RBAC
+
+  authorization:
+    roles:
+      sales:
+        permissions:
+          - customers:read
+          - customers:write
+          - activities:write
+          - opportunities:write
+          - dashboard:read
+          - route_plans:read
+      manager:
+        inherits:
+          - sales
+        permissions:
+          - reports:read
+          - team:read
+          - approvals:write
+      admin:
+        permissions:
+          - "*"
+
+  encryption:
+    transport: SSL
+    password_hashing: bcrypt
+
+  audit_log:
+    enabled: true
+    table: audit_logs
+    events:
+      - login
+      - create
+      - update
+      - delete
+      - export
+
+  backup:
+    enabled: true
+    frequency: daily
+    retention_days: 30
+
+  data_protection:
+    soft_delete: true
+    pii_fields:
+      - contacts.phone
+      - contacts.mobile
+      - contacts.email
+      - users.email

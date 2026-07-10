@@ -1,0 +1,47 @@
+dashboard:
+  layout: responsive
+  refresh_seconds: 300
+
+  widgets:
+    - key: today_tasks
+      name: 今日待辦事項
+      source: vw_dashboard_today
+      roles:
+        - sales
+        - manager
+        - admin
+    - key: important_reminders
+      name: 重要提醒
+      source: notifications
+      roles:
+        - sales
+        - manager
+        - admin
+    - key: kpi_dashboard
+      name: KPI 儀表板
+      source: opportunities
+      roles:
+        - manager
+        - admin
+    - key: ai_suggestions
+      name: AI 智能建議
+      source: ai_recommendations
+      roles:
+        - sales
+        - manager
+        - admin
+    - key: route_map
+      name: 行程地圖
+      source: route_plans
+      roles:
+        - sales
+        - manager
+        - admin
+
+kpi:
+  metrics:
+    - open_opportunities
+    - expected_amount
+    - overdue_invoices
+    - reorder_alerts
+    - sleeping_customers

@@ -1,0 +1,64 @@
+ai_engine:
+  enabled: true
+  default_model_version: v2.0-baseline
+  scoring:
+    min_score: 0
+    max_score: 100
+    risk_levels:
+      - low
+      - medium
+      - high
+
+  sales_prediction:
+    description: 客戶成交機率預測
+    inputs:
+      - customers
+      - activities
+      - opportunities
+      - sales_records
+    outputs:
+      - probability
+      - recommendation
+
+  reorder_prediction:
+    description: 商品回購週期分析
+    inputs:
+      - sales_records
+      - products
+      - customer_product_analysis
+    outputs:
+      - average_reorder_cycle
+      - estimated_next_reorder_date
+      - reorder_probability
+
+  customer_behavior:
+    description: 客戶行為預測
+    indicators:
+      - 成交機率
+      - 流失機率
+      - 回購機率
+
+  payment_risk:
+    description: 收款風險分析
+    indicators:
+      - 逾期天數
+      - 平均付款天數
+      - 風險等級
+
+  news_analysis:
+    description: 產業新聞分析
+    indicators:
+      - 新聞摘要
+      - 利多利空
+      - 影響商品
+
+  route_optimizer:
+    description: AI 智慧拜訪路線最佳化
+    inputs:
+      - 商品回購
+      - 成交機率
+      - 收款優先
+      - 客戶重要性
+      - 距離
+      - 路況
+      - 天氣

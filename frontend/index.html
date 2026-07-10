@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalesPilot AI</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SP</div>
+        <div>
+          <h1>SalesPilot AI</h1>
+          <p>&#x0041;&#x0049; &#x696d;&#x52d9;&#x52a9;&#x7406;&#x8207;&#x92b7;&#x552e;&#x71df;&#x904b;&#x5e73;&#x53f0;</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="main navigation">
+        <a class="active" href="#dashboard" data-view="dashboardView">&#x5100;&#x8868;&#x677f;</a>
+        <a href="#customers" data-view="customerView">&#x5ba2;&#x6236;&#x7ba1;&#x7406;</a>
+        <a href="#finance" data-view="financeView">&#x5e33;&#x6b3e;&#x7ba1;&#x7406;</a>
+        <a href="#products" data-view="productView">&#x7522;&#x54c1;&#x8207;&#x5eab;&#x5b58;</a>
+        <a href="#admin" data-view="adminView">&#x6b0a;&#x9650;&#x8a2d;&#x5b9a;</a>
+        <a href="/docs">API Docs</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">&#x5373;&#x6642;&#x71df;&#x904b;&#x7e3d;&#x89bd;</p>
+          <h2 id="viewTitle">&#x92b7;&#x552e;&#x4f5c;&#x6230;&#x5100;&#x8868;&#x677f;</h2>
+        </div>
+        <div class="actions">
+          <label class="role-control">
+            &#x4f7f;&#x7528;&#x89d2;&#x8272;
+            <select id="roleSelect">
+              <option value="sales">&#x696d;&#x52d9;&#x4eba;&#x54e1;</option>
+              <option value="manager">&#x696d;&#x52d9;&#x4e3b;&#x7ba1;</option>
+              <option value="admin">&#x7cfb;&#x7d71;&#x7ba1;&#x7406;&#x54e1;</option>
+            </select>
+          </label>
+          <span id="apiStatus" class="status">&#x5f85;&#x9023;&#x7dda;</span>
+          <button id="refreshButton" type="button">&#x91cd;&#x65b0;&#x6574;&#x7406;</button>
+          <div class="create-menu">
+            <button id="createButton" class="icon-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="create">+</button>
+            <div id="createMenu" class="menu" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active-view" aria-label="dashboard">
+        <section id="dashboard" class="metrics" aria-label="metrics">
+          <article class="metric"><span>&#x62dc;&#x8a2a;&#x7d00;&#x9304;</span><strong id="activityCount">0</strong></article>
+          <article class="metric"><span>&#x5546;&#x6a5f;&#x91d1;&#x984d;</span><strong id="opportunityAmount">0</strong></article>
+          <article class="metric"><span>&#x51fa;&#x8ca8;&#x91d1;&#x984d;</span><strong id="shipmentAmount">0</strong></article>
+          <article class="metric"><span>&#x672a;&#x6536;&#x6b3e;</span><strong id="unpaidAmount">0</strong></article>
+          <article class="metric"><span>&#x6536;&#x6b3e;&#x91d1;&#x984d;</span><strong id="paymentAmount">0</strong></article>
+          <article class="metric alert"><span>&#x4f4e;&#x5eab;&#x5b58;&#x54c1;&#x9805;</span><strong id="lowStockCount">0</strong></article>
+        </section>
+
+        <section class="panel visit-opportunity-panel">
+          <div class="panel-title">
+            <h3>&#x62dc;&#x8a2a;&#x5546;&#x6a5f;&#x8ffd;&#x8e64;</h3>
+            <span id="visitOpportunityUpdated">-</span>
+          </div>
+          <div id="visitOpportunityRows" class="visit-opportunity-list"></div>
+        </section>
+
+        <section class="panel recommendations">
+          <div class="panel-title"><h3>AI &#x5efa;&#x8b70;</h3><span>Demo</span></div>
+          <div class="recommendation">
+            <b>&#x512a;&#x5148;&#x8ffd;&#x8e64;&#x8d85;&#x904e; 30 &#x5929;&#x672a;&#x806f;&#x7d61;&#x5ba2;&#x6236;</b>
+            <p>&#x7cfb;&#x7d71;&#x6703;&#x4f9d;&#x6700;&#x8fd1;&#x62dc;&#x8a2a;&#x65e5;&#x671f;&#x3001;&#x5ba2;&#x6236;&#x7b49;&#x7d1a;&#x8207;&#x5730;&#x9ede;&#x8cc7;&#x8a0a;&#x6392;&#x5e8f;&#x3002;</p>
+          </div>
+          <div class="recommendation">
+            <b>&#x7d50;&#x5408;&#x7522;&#x696d;&#x65b0;&#x805e;&#x8207;&#x5ba2;&#x6236; 360</b>
+            <p>&#x4f9d;&#x7522;&#x696d;&#x8b8a;&#x5316;&#x3001;&#x5ba2;&#x6236;&#x72c0;&#x614b;&#x8207;&#x8def;&#x7dda;&#x8cc7;&#x8a0a;&#x898f;&#x5283;&#x4eca;&#x65e5;&#x62dc;&#x8a2a;&#x3002;</p>
+          </div>
+        </section>
+
+        <section class="panel industry-news-panel">
+          <div class="panel-title">
+            <h3>&#x7522;&#x696d;&#x65b0;&#x805e;</h3>
+            <span id="industryNewsUpdated">-</span>
+          </div>
+          <div id="industryNewsRows" class="industry-news-list"></div>
+        </section>
+
+        <section class="panel reminder-panel">
+          <div class="reminder-title">
+            <span class="reminder-icon">!</span>
+            <h3>&#x4eca;&#x65e5;&#x63d0;&#x9192;</h3>
+          </div>
+          <ul class="reminder-list">
+            <li><span>&#x6aa2;&#x67e5;&#x4eca;&#x65e5;&#x61c9;&#x62dc;&#x8a2a;&#x5ba2;&#x6236;</span></li>
+            <li><span>&#x66f4;&#x65b0;&#x4e0b;&#x4e00;&#x6b21;&#x8ffd;&#x8e64;&#x65e5;&#x671f;</span></li>
+            <li><span>&#x78ba;&#x8a8d;&#x4f4e;&#x5eab;&#x5b58;&#x7522;&#x54c1;&#x662f;&#x5426;&#x9700;&#x8981;&#x88dc;&#x8ca8;</span></li>
+            <li><span>&#x8ffd;&#x8e64;&#x903e;&#x671f;&#x6216;&#x90e8;&#x5206;&#x4ed8;&#x6b3e;&#x767c;&#x7968;</span></li>
+            <li><span>&#x88dc;&#x9f4a;&#x5ba2;&#x6236;&#x5730;&#x5740;&#x8207;&#x806f;&#x7d61;&#x8cc7;&#x8a0a;</span></li>
+          </ul>
+          <div class="visit-reminder">
+            <div class="visit-reminder-head">
+              <div>
+                <b>&#x4eca;&#x65e5;&#x61c9;&#x62dc;&#x8a2a;&#x5ba2;&#x6236;</b>
+                <p>&#x8d85;&#x904e; 30 &#x5929;&#x672a;&#x806f;&#x7d61;&#x6703;&#x81ea;&#x52d5;&#x5217;&#x5165;&#x63d0;&#x9192;&#x3002;</p>
+              </div>
+              <span id="overdueCount" class="pill">0</span>
+            </div>
+            <div id="overdueCustomerList" class="overdue-list"></div>
+            <div class="route-actions">
+              <button id="selectAllOverdueButton" type="button">&#x5168;&#x9078;</button>
+              <button id="clearRouteButton" type="button">&#x6e05;&#x9664;</button>
+              <button id="buildRouteButton" type="button">&#x5b89;&#x6392;&#x8def;&#x7dda;</button>
+            </div>
+            <div id="routePlan" class="route-plan"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="customerView" class="view" aria-label="customers">
+        <section class="workgrid customer-workgrid">
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x5ba2;&#x6236; 360</h3><span id="customer360Updated">-</span></div>
+            <div id="customer360Rows" class="customer-360-grid"></div>
+          </section>
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x5ba2;&#x6236;&#x5217;&#x8868;</h3><span id="customerUpdated">-</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>&#x516c;&#x53f8;</th><th>&#x7b49;&#x7d1a;</th><th>&#x6a19;&#x7c64;</th><th>&#x71df;&#x696d;&#x6642;&#x9593;</th><th>&#x6700;&#x8fd1;&#x62dc;&#x8a2a;</th><th>Email</th><th>Phone</th><th>&#x4e0b;&#x6b21;&#x62dc;&#x8a2a;</th><th>&#x5099;&#x8a3b;</th></tr></thead>
+                <tbody id="customerRows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x5546;&#x6a5f;&#x7ba1;&#x7406;</h3><span id="opportunityUpdated">-</span></div>
+            <div class="table-wrap"><table><thead><tr><th>&#x5546;&#x6a5f;</th><th>&#x5ba2;&#x6236;</th><th>&#x91d1;&#x984d;</th><th>&#x6a5f;&#x7387;</th></tr></thead><tbody id="opportunityRows"></tbody></table></div>
+          </section>
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x51fa;&#x8ca8;&#x7ba1;&#x7406;</h3><span id="shipmentUpdated">-</span></div>
+            <div class="table-wrap"><table><thead><tr><th>&#x51fa;&#x8ca8;&#x55ae;&#x865f;</th><th>&#x5ba2;&#x6236;</th><th>&#x65e5;&#x671f;</th><th>&#x6578;&#x91cf;</th><th>&#x91d1;&#x984d;</th><th>&#x72c0;&#x614b;</th></tr></thead><tbody id="shipmentRows"></tbody></table></div>
+          </section>
+        </section>
+      </section>
+
+      <section id="financeView" class="view" aria-label="finance">
+        <section class="workgrid">
+          <section class="panel">
+            <div class="panel-title"><h3>&#x767c;&#x7968; / &#x61c9;&#x6536;&#x5e33;&#x6b3e;</h3><span id="invoiceUpdated">-</span></div>
+            <div class="table-wrap"><table><thead><tr><th>&#x767c;&#x7968;&#x865f;&#x78bc;</th><th>&#x5ba2;&#x6236;</th><th>&#x91d1;&#x984d;</th><th>&#x5df2;&#x6536;</th><th>&#x72c0;&#x614b;</th></tr></thead><tbody id="invoiceRows"></tbody></table></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><h3>&#x6536;&#x6b3e;&#x7ba1;&#x7406;</h3><span id="paymentUpdated">-</span></div>
+            <div class="table-wrap"><table><thead><tr><th>&#x65e5;&#x671f;</th><th>&#x5ba2;&#x6236;</th><th>&#x767c;&#x7968;</th><th>&#x91d1;&#x984d;</th><th>&#x65b9;&#x5f0f;</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+          </section>
+        </section>
+      </section>
+
+      <section id="productView" class="view" aria-label="products">
+        <section class="workgrid">
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x7522;&#x54c1;&#x5217;&#x8868;</h3><span id="productUpdated">-</span></div>
+            <div class="table-wrap"><table><thead><tr><th>&#x578b;&#x865f;</th><th>&#x7522;&#x54c1;</th><th>&#x985e;&#x5225;</th><th>&#x5eab;&#x5b58;</th><th>&#x5728;&#x9014;</th><th>&#x4fdd;&#x7559;</th><th>&#x5df2;&#x63a5;&#x55ae;</th><th>&#x53ef;&#x7528;&#x91cf;</th></tr></thead><tbody id="productRows"></tbody></table></div>
+          </section>
+          <section class="panel wide">
+            <div class="panel-title"><h3>&#x5eab;&#x5b58;&#x72c0;&#x614b;</h3><span id="inventoryUpdated">-</span></div>
+            <div class="inventory-list" id="inventoryRows"></div>
+          </section>
+        </section>
+      </section>
+
+      <section id="adminView" class="view" aria-label="admin">
+        <section class="panel full-panel">
+          <div class="panel-title"><h3>&#x89d2;&#x8272;&#x65b0;&#x589e;&#x6b0a;&#x9650;</h3><span id="permissionUpdated">&#x50c5;&#x7ba1;&#x7406;&#x54e1;&#x53ef;&#x8abf;&#x6574;</span></div>
+          <div class="permission-toolbar">
+            <p>&#x5207;&#x63db;&#x70ba;&#x7cfb;&#x7d71;&#x7ba1;&#x7406;&#x54e1;&#x5f8c;&#x53ef;&#x8abf;&#x6574;&#x5404;&#x89d2;&#x8272;&#x7684;&#x65b0;&#x589e;&#x529f;&#x80fd;&#x3002;</p>
+            <button id="resetPermissionsButton" type="button">&#x91cd;&#x8a2d;&#x6b0a;&#x9650;</button>
+          </div>
+          <div class="table-wrap permission-table-wrap">
+            <table class="permission-table">
+              <thead><tr><th>&#x89d2;&#x8272;</th><th>&#x5ba2;&#x6236;</th><th>&#x7522;&#x54c1;</th><th>&#x5eab;&#x5b58;</th><th>&#x62dc;&#x8a2a;</th><th>&#x5546;&#x6a5f;</th><th>&#x51fa;&#x8ca8;</th><th>&#x767c;&#x7968;</th><th>&#x6536;&#x6b3e;</th></tr></thead>
+              <tbody id="permissionRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-head">
+        <div><p id="modalRole" class="eyebrow">&#x696d;&#x52d9;&#x4eba;&#x54e1;</p><h3 id="modalTitle">&#x65b0;&#x589e;</h3></div>
+        <button id="modalClose" class="icon-button" type="button" aria-label="close">x</button>
+      </header>
+      <form id="modalForm">
+        <div id="modalFields" class="form-grid"></div>
+        <div class="modal-actions"><span id="modalStatus" class="status">Ready</span><button type="submit">&#x5132;&#x5b58;</button></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

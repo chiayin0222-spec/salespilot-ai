@@ -1,0 +1,34 @@
+route_planner:
+  enabled: true
+  map_provider: google_maps
+  weather_provider: weather_api
+  traffic_provider: google_maps
+
+  optimization:
+    - key: reorder
+      name: 商品回購
+      weight: 25
+    - key: sales_probability
+      name: 成交機率
+      weight: 20
+    - key: payment_priority
+      name: 收款優先
+      weight: 20
+    - key: customer_importance
+      name: 客戶重要性
+      weight: 15
+    - key: distance
+      name: 距離
+      weight: 10
+    - key: traffic
+      name: 路況
+      weight: 5
+    - key: weather
+      name: 天氣
+      weight: 5
+
+  outputs:
+    - 最佳路線
+    - Google Maps 導航
+    - 預估公里數
+    - 預估時間

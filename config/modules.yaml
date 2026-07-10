@@ -1,0 +1,81 @@
+modules:
+  customer_management:
+    name: 客戶管理
+    database: customers
+    fields:
+      - company_name
+      - contact_person
+      - customer_level
+      - customer_status
+      - address
+      - business_hours
+      - revisit_cycle
+
+  activity_management:
+    name: 活動管理
+    database: activities
+    fields:
+      - visit_date
+      - phone_call
+      - email
+      - notes
+      - next_visit
+
+  opportunity_management:
+    name: 商機管理
+    database: opportunities
+    fields:
+      - opportunity_name
+      - product
+      - expected_amount
+      - expected_close_date
+      - probability
+
+  shipment_management:
+    name: 出貨管理
+    database:
+      master: shipments
+      detail: shipment_items
+    fields:
+      - shipment_date
+      - quantity
+      - amount
+
+  product_management:
+    name: 商品管理
+    database: products
+    fields:
+      - product_name
+      - category
+      - reorder_cycle
+      - safety_stock
+      - inventory_status
+
+  invoice_management:
+    name: 請款管理
+    database: invoices
+    fields:
+      - invoice_no
+      - invoice_date
+      - due_date
+      - amount
+      - payment_status
+
+  payment_management:
+    name: 收款管理
+    database: payments
+    fields:
+      - payment_date
+      - payment_amount
+      - payment_method
+      - remark
+
+  industry_news:
+    name: 產業新聞
+    database: industry_news
+    fields:
+      - title
+      - category
+      - summary
+      - publish_date
+      - impact_score

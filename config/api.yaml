@@ -1,0 +1,77 @@
+api:
+  version: v1
+  base_path: /api/v1
+  format: JSON
+  auth: JWT
+
+resources:
+  customers:
+    path: /customers
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+  activities:
+    path: /activities
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+  opportunities:
+    path: /opportunities
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+  products:
+    path: /products
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+  inventory:
+    path: /inventory
+    methods:
+      - GET
+      - POST
+      - PUT
+  shipments:
+    path: /shipments
+    methods:
+      - GET
+      - POST
+      - PUT
+  invoices:
+    path: /invoices
+    methods:
+      - GET
+      - POST
+      - PUT
+  payments:
+    path: /payments
+    methods:
+      - GET
+      - POST
+  ai:
+    path: /ai
+    endpoints:
+      - /predictions
+      - /recommendations
+      - /route-optimizer
+      - /news-analysis
+  dashboard:
+    path: /dashboard
+    endpoints:
+      - /today
+      - /kpi
+      - /reminders
+  notifications:
+    path: /notifications
+    methods:
+      - GET
+      - POST
+      - PUT

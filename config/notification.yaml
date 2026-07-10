@@ -1,0 +1,37 @@
+notification_center:
+  channels:
+    email:
+      name: Email
+      enabled: true
+    line:
+      name: LINE
+      enabled: true
+    system:
+      name: System
+      enabled: true
+
+  reminders:
+    - key: follow_up_customer
+      name: 待追蹤客戶
+      default_channel: system
+    - key: product_reorder
+      name: 商品回購通知
+      default_channel: line
+    - key: payment_reminder
+      name: 收款提醒
+      default_channel: email
+    - key: invoice_reminder
+      name: 請款提醒
+      default_channel: email
+    - key: schedule_reminder
+      name: 行程提醒
+      default_channel: system
+    - key: ai_recommendation
+      name: AI 建議
+      default_channel: system
+
+  events:
+    - 商品回購提醒
+    - 收款提醒
+    - 行程提醒
+    - AI 每日報告

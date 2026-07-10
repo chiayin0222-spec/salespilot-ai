@@ -1,0 +1,66 @@
+database:
+  engine: sqlite
+  file: database/salespilot.db
+  schema: database/schema.sql
+  views: database/views.sql
+  triggers: database/triggers.sql
+  seed: database/seed.sql
+  encoding: UTF-8
+  timezone: Asia/Taipei
+
+naming:
+  table: snake_case
+  column: snake_case
+  primary_key: "{table_singular}_id"
+  foreign_key: "{table_singular}_id"
+  datetime_columns:
+    - created_at
+    - updated_at
+  boolean_type: INTEGER
+  soft_delete:
+    column: is_deleted
+    active_value: 0
+    deleted_value: 1
+
+tables:
+  security:
+    - roles
+    - users
+    - audit_logs
+  crm:
+    - customers
+    - contacts
+    - activities
+    - opportunities
+  product_inventory:
+    - products
+    - inventory
+    - inventory_transactions
+  fulfillment_billing:
+    - shipments
+    - shipment_items
+    - invoices
+    - payments
+    - sales_records
+  ai:
+    - customer_product_analysis
+    - ai_predictions
+    - ai_recommendations
+    - industry_news
+  route:
+    - route_plans
+    - route_plan_stops
+  operations:
+    - notifications
+    - integration_settings
+    - holiday_calendar
+
+indexes:
+  - idx_customers_company_name
+  - idx_customers_tax_id
+  - idx_products_product_name
+  - idx_activities_visit_date
+  - idx_invoices_invoice_no
+  - idx_payments_payment_date
+  - idx_customer_product_analysis_next_reorder
+  - idx_notifications_user_status
