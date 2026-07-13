@@ -6,7 +6,8 @@ https://github.com/chiayin0222-spec/salespilot-ai
 
 ## Demo 網址
 
-http://127.0.0.1:8000/demo-salespilot-8x3k9m/
+- 線上 Demo：[https://salespilot-ai.onrender.com/demo-salespilot-8x3k9m/](https://salespilot-ai.onrender.com/demo-salespilot-8x3k9m/)
+- 本機開發：`http://127.0.0.1:8000/demo-salespilot-8x3k9m/`
 
 SalesPilot AI 是一套以銷售日常營運為核心的管理系統，整合客戶、商機、拜訪、產品庫存、出貨、發票與收款資料，並提供儀表板、拜訪提醒、簡易路線規劃與 AI 建議展示。
 
@@ -115,5 +116,5 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ## 開發注意事項
 
 - SQLite 資料庫位置固定為 `database/salespilot.db`。
-- 後端啟動時會把 `frontend/` 掛載至 `/app`，不需要另行啟動前端伺服器。
+- 後端啟動時會把 `frontend/` 掛載至 `DEMO_PATH` 設定的路徑，不需要另行啟動前端伺服器。
 - `.env`、虛擬環境與 Python 快取均不應提交至版本控制。
