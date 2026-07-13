@@ -6,7 +6,7 @@ https://github.com/chiayin0222-spec/salespilot-ai
 
 ## Demo 網址
 
-http://127.0.0.1:8000/app/
+http://127.0.0.1:8000/demo-salespilot-8x3k9m/
 
 SalesPilot AI 是一套以銷售日常營運為核心的管理系統，整合客戶、商機、拜訪、產品庫存、出貨、發票與收款資料，並提供儀表板、拜訪提醒、簡易路線規劃與 AI 建議展示。
 
@@ -75,13 +75,13 @@ python backend\create_database.py
 
 ```powershell
 cd backend
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 啟動後開啟：
 
 - 系統首頁：`http://127.0.0.1:8000/`
-- 前端介面：`http://127.0.0.1:8000/app/`
+- 前端介面：`http://127.0.0.1:8000/demo-salespilot-8x3k9m/`
 - API 文件：`http://127.0.0.1:8000/docs`
 - 健康檢查：`http://127.0.0.1:8000/health`
 

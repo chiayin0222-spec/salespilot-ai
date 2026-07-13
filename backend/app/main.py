@@ -1,7 +1,7 @@
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api.customer import router as customer_router
@@ -16,6 +16,10 @@ from app.api.industry_news import router as industry_news_router
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIR = BASE_DIR / "frontend"
+DEMO_PATH = os.getenv("DEMO_PATH", "demo-salespilot-8x3k9m").strip("/")
+
+if not DEMO_PATH:
+    raise ValueError("DEMO_PATH must not be empty")
 
 app = FastAPI(
     title="SalesPilot AI",
@@ -31,12 +35,16 @@ app.include_router(shipment_router)
 app.include_router(invoice_router)
 app.include_router(payment_router)
 app.include_router(industry_news_router)
-app.mount("/app", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+app.mount(
+    f"/{DEMO_PATH}",
+    StaticFiles(directory=FRONTEND_DIR, html=True),
+    name="frontend",
+)
 
 
 @app.get("/")
 def root():
-    return RedirectResponse(url="/app/")
+    return {"message": "SalesPilot AI Demo"}
 
 
 @app.get("/health")
